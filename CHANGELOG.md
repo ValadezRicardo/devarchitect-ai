@@ -9,10 +9,28 @@ applies it while pre-1.0.
 
 ## [Unreleased]
 
+### Added
+
+- `demo/`: a reproducible two-minute demo (`run-demo.sh`), a static
+  offline report viewer (`demo/viewer/`, with its network access blocked
+  by Content-Security-Policy), and an allowlist filter (`sanitize.jq`)
+  that removes the absolute path and file list from a JSON report before
+  it leaves the machine. Includes Node tests for the viewer logic and
+  jq parity. No change to the CLI or its output.
+- `.github/workflows/devarchitect-report.yml`: runs `analyze` in CI and
+  publishes a job summary and a sanitized report artifact.
+  Informational only.
+- `site/`: a static bilingual (ES/EN) product page, designed with the
+  Hallmark skill (Cobalt theme) and self-hosted fonts, live at
+  https://devarchitect-ai-nine.vercel.app; `site/wrangler.jsonc` can deploy
+  the same files to Cloudflare Workers Static Assets.
+
 ### Documentation
 
 - [RFC-002: Hosted Results Platform](docs/rfc/RFC-002-hosted-results-platform.md)
   (Draft); Milestone 8 moves to In Design.
+- `docs/business/`: product brief, public page copy, and Cloudflare for
+  Startups application drafts.
 
 ## [0.2.0] - 2026-08-04
 

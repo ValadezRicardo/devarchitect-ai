@@ -1,0 +1,57 @@
+# Runs DevArchitect AI against this repository and publishes the result.
+#
+# Informational only: this workflow never fails because of a score. CI-gating
+# thresholds (--fail-below, exit codes) belong to Milestone 3 / RFC-001 and
+# do not exist yet. This is the "CI produces the report" half of the hosted
+# design in docs/rfc/RFC-002-hosted-results-platform.md — nothing is sent to
+# any external service; the report only lands in this run's summary and
+# artifacts.
+name: DevArchitect report
+
+on:
+  pull_request:
+    branches:
+      - master
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      # Build and write outside the checkout: the analyzed tree is never
+      # modified (ADR-003).
+      - name: Build CLI
+        run: go build -o "$RUNNER_TEMP/devarchitect" ./cmd/devarchitect
+
+      - name: Analyze repository
+        run: |
+          "$RUNNER_TEMP/devarchitect" analyze . --format json \
+            --output "$RUNNER_TEMP/devarchitect-report.full.json"
+
+      - name: Sanitize report (allowlist; drops absolute path and file list)
+        run: |
+          jq -f demo/sanitize.jq "$RUNNER_TEMP/devarchitect-report.full.json" \
+            > "$RUNNER_TEMP/devarchitect-report.json"
+
+      - name: Write job summary
+        run: jq -r -f demo/ci-summary.jq "$RUNNER_TEMP/devarchitect-report.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload sanitized report
+        uses: actions/upload-artifact@v4
+        with:
+          name: devarchitect-report
+          path: ${{ runner.temp }}/devarchitect-report.json
+          retention-days: 30
+          if-no-files-found: error
