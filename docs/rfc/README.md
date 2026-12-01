@@ -149,6 +149,9 @@ comments), and acceptance is not a timeline commitment.
   live, complete example of an RFC, `Accepted` by the Architecture Review
   Board; see its [Final Decision](RFC-001-engineering-policies.md#final-decision)
   section for what an approval record looks like in practice.
+- [RFC-002: Hosted Results Platform](RFC-002-hosted-results-platform.md) —
+  `Draft`: minimum architecture for Milestone 8 (CI scans, platform hosts
+  sanitized reports).
 - [Decision hierarchy](../governance/decision-hierarchy.md) — where RFCs
   sit relative to Vision, the Roadmap, ADRs, and implementation.
 - [Governance](../governance/governance.md) — RFC approval authority and

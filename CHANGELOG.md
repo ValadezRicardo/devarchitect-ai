@@ -7,6 +7,13 @@ Version numbers follow [Semantic Versioning](https://semver.org/) — see
 [Releases](docs/governance/governance.md#releases) for how this project
 applies it while pre-1.0.
 
+## [Unreleased]
+
+### Documentation
+
+- [RFC-002: Hosted Results Platform](docs/rfc/RFC-002-hosted-results-platform.md)
+  (Draft); Milestone 8 moves to In Design.
+
 ## [0.2.0] - 2026-08-04
 
 "Foundation Complete." The first official release: a working CLI backed
