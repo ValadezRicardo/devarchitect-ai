@@ -515,7 +515,14 @@ technical design.
 **Dependencies:** Milestone 3 (a stable JSON `policy`/Compliance contract
 is what a portfolio dashboard would aggregate).
 
-**Status:** Planned. No design work has started.
+**Status:** In Design. **RFC:** [RFC-002](../rfc/RFC-002-hosted-results-platform.md) — Draft.
+
+> **Update (2026-11-29):** this entry previously read "Planned. No design
+> work has started." RFC-002 (Draft) now proposes a minimum architecture
+> (CI scans and uploads a sanitized report; the platform only stores and
+> displays it), so per [Status values](#status-values) the milestone is
+> **In Design**. This does not change the current phase: Milestone 3
+> remains next for implementation, and Milestone 8 still depends on it.
 
 ## Milestone 9 — Enterprise Edition
 
