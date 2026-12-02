@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevArchitect AI: engineering health you can explain</title>
+<meta name="description" content="Open source CLI that gives every repository a deterministic, explainable 0 to 100 score. It runs on your machine or in your CI; your code never leaves.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="alternate" hreflang="es" href="../">
+<link rel="preload" href="../fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="./index.html">DevArchitect AI</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="optional" href="#rules">Rules</a>
+      <a href="../index.html" hreflang="es" lang="es">Español</a>
+      <a class="key key--small" href="https://github.com/ValadezRicardo/devarchitect-ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="title">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1 id="title">Engineering health, explained point by point.</h1>
+        <p class="lead">A 0 to 100 score, computed on your machine or CI.</p>
+        <div class="hero-actions">
+          <div class="command">
+            <code id="cmd-hero">go install github.com/ValadezRicardo/devarchitect-ai/cmd/devarchitect@latest</code>
+            <button class="key key--small" type="button" data-copy="cmd-hero" data-done="Copied" data-select="Selected">Copy</button>
+          </div>
+          <div class="row">
+            <a class="key key--primary" href="https://github.com/ValadezRicardo/devarchitect-ai">View the source</a>
+            <span class="label">MIT licence. Requires Go 1.22 or later.</span>
+          </div>
+        </div>
+      </div>
+      <figure class="graphite">
+        <figcaption><span>devarchitect analyze ./sample-go-repo</span><span>v0.2.0, abridged output</span></figcaption>
+<pre><span class="t-key">Overall Score: 14/100</span>
+
+Documentation                 40/100
+Testing                        0/100
+DevOps                         0/100
+Repository Hygiene            25/100
+Security Foundations           0/100
+Architecture Foundations       0/100
+AI Readiness                   0/100
+
+<span class="t-pass">PASS</span>  DOC-001    README exists
+<span class="t-fail">FAIL</span>  DOC-003    License exists
+<span class="t-fail">FAIL</span>  TEST-001   Test files exist
+<span class="t-fail">FAIL</span>  DEVOPS-001 CI configuration exists
+
+<span class="t-dim">Top Recommendations</span>
+1. Add automated tests for the primary
+   application components.</pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section--s" aria-labelledby="no-account">
+    <div class="container">
+      <div class="head">
+        <h2 id="no-account">One binary, no account, no server.</h2>
+      </div>
+      <div class="figures">
+        <div><span class="figure">17</span><span class="label">deterministic rules</span></div>
+        <div><span class="figure">7</span><span class="label">engineering categories</span></div>
+        <div><span class="figure">0</span><span class="label">external Go dependencies</span></div>
+        <div><span class="figure">0</span><span class="label">network requests while analyzing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--l" aria-labelledby="reason">
+    <div class="container mapping">
+      <div class="mapping-text">
+        <h2 id="reason">Every point has a reason.</h2>
+        <p class="lead">One test file in the <code>sample-go-repo</code> fixture flips one rule and the score.</p>
+        <div class="delta">
+          <div><span class="figure">14</span><span class="label">before</span></div>
+          <div><span class="figure after">24</span><span class="label">with main_test.go</span></div>
+        </div>
+        <p class="label">TEST-001 is worth 20 of 185 applicable points: (25 + 20) / 185 = 24.3</p>
+      </div>
+      <figure class="graphite">
+        <figcaption><span>TEST-001 in the JSON report</span><span>excerpt of real v0.2.0 output</span></figcaption>
+        <div class="panes">
+<div><span class="strip">before</span><pre>"summary": {
+  "overallScore": <span class="t-key">14</span>,
+  "earnedPoints": 25,
+  "applicablePoints": 185
+},
+"id": "TEST-001",
+"status": "failed",
+"evidence": "No test files matching common naming conventions were found",
+"score": 0,
+"maxScore": 20</pre></div>
+<div><span class="strip">with main_test.go</span><pre>"summary": {
+  "overallScore": <span class="t-key">24</span>,
+  "earnedPoints": 45,
+  "applicablePoints": 185
+},
+"id": "TEST-001",
+"status": "<span class="t-pass">passed</span>",
+"evidence": "Found a test file: main_test.go",
+"score": <span class="t-pass">20</span>,
+"maxScore": 20</pre></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="formats">
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="formats">The same report, wherever you read it.</h2>
+        <p class="lead">DevArchitect AI analyzing itself at v0.2.0.</p>
+      </div>
+      <div data-tabs>
+        <div class="tabs" role="tablist" aria-label="Report format">
+          <button class="tab" type="button" role="tab" id="tab-term" aria-controls="panel-term" aria-selected="true">Terminal</button>
+          <button class="tab" type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false">JSON</button>
+          <button class="tab" type="button" role="tab" id="tab-ci" aria-controls="panel-ci" aria-selected="false">CI summary</button>
+        </div>
+        <figure class="graphite panel" role="tabpanel" id="panel-term" aria-labelledby="tab-term">
+          <figcaption><span>devarchitect analyze .</span><span>abridged output</span></figcaption>
+<pre><span class="t-key">Overall Score: 76/100</span>
+
+Documentation                100/100
+Testing                      100/100
+DevOps                        60/100
+Repository Hygiene            75/100
+Security Foundations           0/100
+Architecture Foundations     100/100
+AI Readiness                  50/100
+
+<span class="t-dim">Top Recommendations</span>
+1. Add a SECURITY.md file describing how vulnerabilities should be reported.
+2. Configure dependency update automation, e.g. .github/dependabot.yml.</pre>
+        </figure>
+        <figure class="graphite panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json">
+          <figcaption><span>devarchitect analyze . --format json</span><span>one finding</span></figcaption>
+<pre>{
+  "id": "SEC-001",
+  "category": "security_foundations",
+  "title": "Security policy exists",
+  "status": "failed",
+  "evidence": "No SECURITY.md was found",
+  "recommendation": "Add a SECURITY.md file describing how vulnerabilities should be reported.",
+  "impact": "high",
+  "score": 0,
+  "maxScore": 10
+}</pre>
+        </figure>
+        <figure class="graphite panel" role="tabpanel" id="panel-ci" aria-labelledby="tab-ci">
+          <figcaption><span>GitHub Actions job summary</span><span>sanitized report: no paths, no file list</span></figcaption>
+          <div class="ci-wrap">
+            <h3>Overall Score: 76/100</h3>
+            <table class="ci-table">
+              <thead><tr><th scope="col">Category</th><th scope="col">Score</th><th scope="col">Points</th></tr></thead>
+              <tbody>
+                <tr><td>documentation</td><td class="num">100/100</td><td class="num">50/50</td></tr>
+                <tr><td>testing</td><td class="num">100/100</td><td class="num">30/30</td></tr>
+                <tr><td>devops</td><td class="num">60/100</td><td class="num">15/25</td></tr>
+                <tr><td>repository_hygiene</td><td class="num">75/100</td><td class="num">15/20</td></tr>
+                <tr><td>security_foundations</td><td class="num">0/100</td><td class="num">0/20</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules" aria-labelledby="rules-title">
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="rules-title">Seventeen rules, all of them public.</h2>
+        <p class="lead">A pass earns all of a rule’s points; a fail earns none.</p>
+      </div>
+      <div class="rules-wrap">
+        <table class="rules">
+          <thead><tr><th scope="col">Rule</th><th scope="col">What it checks</th><th scope="col">Category</th><th scope="col" class="num">Points</th></tr></thead>
+          <tbody>
+            <tr><td><code>DOC-001</code></td><td>README exists</td><td>Documentation</td><td class="num">20</td></tr>
+            <tr><td><code>DOC-002</code></td><td>Contributing guide exists</td><td>Documentation</td><td class="num">10</td></tr>
+            <tr><td><code>DOC-003</code></td><td>License exists</td><td>Documentation</td><td class="num">10</td></tr>
+            <tr><td><code>DOC-004</code></td><td>Architecture documentation exists</td><td>Documentation</td><td class="num">10</td></tr>
+            <tr class="lead-row"><td><code>TEST-001</code></td><td>Test files exist</td><td>Testing</td><td class="num">20</td></tr>
+            <tr><td><code>TEST-002</code></td><td>Test automation exists</td><td>Testing</td><td class="num">10</td></tr>
+            <tr><td><code>DEVOPS-001</code></td><td>CI configuration exists</td><td>DevOps</td><td class="num">15</td></tr>
+            <tr><td><code>DEVOPS-002</code></td><td>Container definition exists</td><td>DevOps</td><td class="num">10</td></tr>
+            <tr><td><code>REPO-001</code></td><td>Git ignore exists</td><td>Repository Hygiene</td><td class="num">10</td></tr>
+            <tr><td><code>REPO-002</code></td><td>EditorConfig exists</td><td>Repository Hygiene</td><td class="num">5</td></tr>
+            <tr><td><code>REPO-003</code></td><td>Generated directories are excluded</td><td>Repository Hygiene</td><td class="num">5</td></tr>
+            <tr><td><code>SEC-001</code></td><td>Security policy exists</td><td>Security Foundations</td><td class="num">10</td></tr>
+            <tr><td><code>SEC-002</code></td><td>Dependency update automation exists</td><td>Security Foundations</td><td class="num">10</td></tr>
+            <tr><td><code>ARCH-001</code></td><td>Architecture decision records exist</td><td>Architecture Foundations</td><td class="num">10</td></tr>
+            <tr><td><code>ARCH-002</code></td><td>Project structure is documented</td><td>Architecture Foundations</td><td class="num">10</td></tr>
+            <tr><td><code>AI-001</code></td><td>AI usage guidelines exist</td><td>AI Readiness</td><td class="num">10</td></tr>
+            <tr><td><code>AI-002</code></td><td>Agent instructions exist</td><td>AI Readiness</td><td class="num">10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="local">
+    <div class="container rows-grid">
+      <h2 id="local">Your code stays on your machine.</h2>
+      <ul class="rows">
+        <li><h3>Read-only</h3><p>It never writes to the repository it analyzes.</p></li>
+        <li><h3>Offline</h3><p>Analysis makes no request to the internet.</p></li>
+        <li><h3>Runs nothing</h3><p>No scripts, builds or installers from the repository.</p></li>
+        <li><h3>Beside your scanners</h3><p>Not a replacement for SonarQube, Snyk or CodeQL: it unifies the basic signals into one diagnostic.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="try">
+    <div class="container close-grid">
+      <div class="close-text">
+        <h2 id="try">Try it on your repository.</h2>
+        <div class="command">
+          <code id="cmd-close">devarchitect analyze . --format json --output report.json</code>
+          <button class="key key--small" type="button" data-copy="cmd-close" data-done="Copied" data-select="Selected">Copy</button>
+        </div>
+        <p>Next: CI score history across repositories, without sending source code. <a href="https://github.com/ValadezRicardo/devarchitect-ai/blob/master/docs/roadmap/roadmap.md">See the roadmap</a>.</p>
+      </div>
+      <figure class="graphite">
+        <figcaption><span>report.json</span><span>summary</span></figcaption>
+<pre>"summary": {
+  "overallScore": <span class="t-key">76</span>,
+  "earnedPoints": 140,
+  "applicablePoints": 185
+}</pre>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="statement">Built in Monterrey, Mexico, in the open.</p>
+    <ul>
+      <li><a href="https://github.com/ValadezRicardo/devarchitect-ai">Source on GitHub</a></li>
+      <li><a href="https://github.com/ValadezRicardo/devarchitect-ai/blob/master/LICENSE">MIT licence</a></li>
+      <li><a href="https://github.com/ValadezRicardo/devarchitect-ai/releases/tag/v0.2.0">Version 0.2.0</a></li>
+      <li><a href="../index.html" hreflang="es" lang="es">Español</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

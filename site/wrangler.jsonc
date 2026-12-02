@@ -1,0 +1,10 @@
+// Cloudflare Workers Static Assets: serves site/public as a static site.
+// No Worker script, no bindings, no paid services. Deploy from this
+// directory with: npx wrangler@4 deploy
+{
+  "name": "devarchitect-ai",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./public"
+  }
+}

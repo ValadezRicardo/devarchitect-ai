@@ -139,6 +139,22 @@ finding (including `skipped`/`error` ones), every category's raw and
 normalized score, and the complete recommendation list (the terminal only
 shows the top 5).
 
+## Demo
+
+A reproducible two-minute walkthrough (CLI, Overall Score, one Finding
+explained from its Evidence, and a static offline report viewer) lives
+in [demo/](demo/README.md):
+
+```bash
+./demo/run-demo.sh                 # add DEMO_PUBLIC=0 to stay fully offline
+```
+
+The demo tooling is separate from the CLI: no Go code, flags, or JSON
+output change. [`.github/workflows/devarchitect-report.yml`](.github/workflows/devarchitect-report.yml)
+runs the same analysis in CI and attaches a sanitized report (no
+absolute path, no file list) as an artifact. It is informational and
+never fails a build.
+
 ## How scoring works
 
 Every rule is deterministic and evidence-based — no AI is involved in

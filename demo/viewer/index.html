@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none' blocks fetch/XHR/WebSocket/beacon: this page cannot
+     send a report anywhere, even by mistake. form-action blocks form posts. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>DevArchitect AI — Report Viewer</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e3e2dc;
+    --good: #1f7a4d; --warn: #a86500; --bad: #b3261e; --accent: #2f4fa8;
+    --good-bg: #e3f2ea; --warn-bg: #fbefdc; --bad-bg: #fbe5e3; --skip-bg: #ececea;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a3a29b; --line: #34332f;
+      --good: #6cc99a; --warn: #e5ad58; --bad: #f08a80; --accent: #8fa8f0;
+      --good-bg: #1d3328; --warn-bg: #3a2c16; --bad-bg: #3d1f1c; --skip-bg: #2c2c29;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  body.dragging { outline: 3px dashed var(--accent); outline-offset: -12px; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  header.top h1 { font-size: 15px; letter-spacing: .02em; margin: 0; color: var(--muted); font-weight: 600; }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  label.button, button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  label.button:hover, button:hover { border-color: var(--accent); }
+  input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  label.button:focus-within, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+  #overall { font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  #overall::after { content: "/100"; font-size: 20px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+  [data-band=good] { color: var(--good); } [data-band=warn] { color: var(--warn); } [data-band=bad] { color: var(--bad); }
+  #repo-name { font-size: 22px; margin: 0 0 4px; }
+  #repo-meta, #overall-points { margin: 0; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+  thead th { border-top: 0; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { height: 8px; background: var(--skip-bg); border-radius: 4px; overflow: hidden; min-width: 120px; }
+  .fill { display: block; height: 100%; border-radius: 4px; background: currentColor; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .filters button[aria-pressed=true] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  details.finding { border-top: 1px solid var(--line); padding: 10px 0; }
+  details.finding summary { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; cursor: pointer; list-style: none; }
+  details.finding summary::-webkit-details-marker { display: none; }
+  .title { font-weight: 600; }
+  .right { margin-left: auto; font-size: 13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; }
+  .badge[data-status=passed] { background: var(--good-bg); color: var(--good); }
+  .badge[data-status=failed] { background: var(--bad-bg); color: var(--bad); }
+  .badge[data-status=error] { background: var(--warn-bg); color: var(--warn); }
+  .badge[data-status=skipped] { background: var(--skip-bg); color: var(--muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 10px 0 4px 0; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  ol { margin: 0; padding-left: 22px; } li { margin: 4px 0; }
+  #error { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+  .empty p { margin: 0 0 8px; }
+  .privacy { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>DevArchitect AI · Report Viewer</h1>
+    <div class="controls">
+      <label class="button">Open report… <input id="file" type="file" accept=".json,application/json"></label>
+      <button id="download" type="button" title="Download the allowlisted version of this report that is safe to share">Download sanitized JSON</button>
+    </div>
+  </header>
+
+  <section id="error" hidden role="alert"></section>
+
+  <section id="empty" class="empty">
+    <h2>Open a report</h2>
+    <p>Choose or drag in a file produced by:</p>
+    <p><code>devarchitect analyze &lt;path&gt; --format json --output report.json</code></p>
+    <p class="muted privacy">The report is read in this browser tab only. This page has no server and its
+      Content-Security-Policy blocks all network requests. The absolute scan path and the full file list
+      are never shown, and are removed from the sanitized download.</p>
+  </section>
+
+  <div id="report" hidden>
+    <section class="hero">
+      <div id="overall" aria-label="Overall Score"></div>
+      <div>
+        <h2 id="repo-name"></h2>
+        <p id="overall-points"></p>
+        <p id="repo-meta" class="muted"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Categories</h2>
+      <table id="categories">
+        <thead><tr><th>Category</th><th class="num">Score</th><th></th><th class="num">Points</th><th>Rules</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Findings</h2>
+      <div class="filters" role="group" aria-label="Filter findings by status">
+        <button type="button" data-filter="all" data-label="All">All</button>
+        <button type="button" data-filter="failed" data-label="Failed">Failed</button>
+        <button type="button" data-filter="passed" data-label="Passed">Passed</button>
+        <button type="button" data-filter="skipped" data-label="Skipped">Skipped</button>
+        <button type="button" data-filter="error" data-label="Error">Error</button>
+      </div>
+      <div id="findings-list"></div>
+    </section>
+
+    <section>
+      <h2>Recommendations <span class="muted">(ordered by impact, then points, then rule ID)</span></h2>
+      <ol id="recommendations"></ol>
+    </section>
+  </div>
+</main>
+<script src="viewer.js"></script>
+</body>
+</html>

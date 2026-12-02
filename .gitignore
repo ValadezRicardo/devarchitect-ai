@@ -17,3 +17,6 @@ coverage.html
 .idea/
 .vscode/
 *.swp
+
+# Cloudflare Wrangler local state
+.wrangler/
